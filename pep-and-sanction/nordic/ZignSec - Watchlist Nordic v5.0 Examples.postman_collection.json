@@ -1,0 +1,1599 @@
+{
+  "info": {
+    "_postman_id": "ee8e9cdc-bbc4-4cce-9531-c641a0578431",
+    "name": "ZignSec - Watchlist Nordic v5.1 Examples",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "person",
+      "item": [
+        {
+          "name": "person - screen by first and last name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Session created: status code 201 returned\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Session created: id returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+                  "    pm.collectionVariables.set(\"c.sessionId\", sessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: slow\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.slow\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});",
+                  "",
+                  "pm.test(\"Session finished without errors\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.eql(\"Finished\");",
+                  "    pm.expect(jsonData.errors).to.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"metadata\": {\r\n        \"firstName\": \"Daniel\",\r\n        \"lastName\": \"Eriksson\",\r\n        \"countryCode\": \"SE\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/person",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "person"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "person - screen by full name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Session created: status code 201 returned\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Session created: id returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+                  "    pm.collectionVariables.set(\"c.sessionId\", sessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: slow\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.slow\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});",
+                  "",
+                  "pm.test(\"Session finished without errors\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.eql(\"Finished\");",
+                  "    pm.expect(jsonData.errors).to.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"metadata\": {\r\n        \"fullName\": \"Daniel Eriksson\",\r\n        \"dateOfBirth\": \"1942-02-28\",\r\n        \"countryCode\": \"SE\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/person",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "person"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "person - screen by personal number",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Session created: status code 201 returned\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Session created: id returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+                  "    pm.collectionVariables.set(\"c.sessionId\", sessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: slow\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.slow\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});",
+                  "",
+                  "pm.test(\"Session finished without errors\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.eql(\"Finished\");",
+                  "    pm.expect(jsonData.errors).to.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"metadata\": {\r\n        \"personalNumber\": \"194202281111\",\r\n        \"countryCode\": \"SE\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/person",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "person"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "person - pep match",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Session created: status code 201 returned\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Session created: id returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+                  "    pm.collectionVariables.set(\"c.sessionId\", sessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: slow\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.slow\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});",
+                  "",
+                  "pm.test(\"Session finished without errors\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.eql(\"Finished\");",
+                  "    pm.expect(jsonData.errors).to.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"metadata\": {\r\n        \"firstName\": \"Daniel\",\r\n        \"lastName\": \"Eriksson\",\r\n        \"personalNumber\": \"194202281111\",\r\n        \"dateOfBirth\": \"1942-02-28\",\r\n        \"countryCode\": \"SE\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/person",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "person"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "person - pep and sanction matches",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Session created: status code 201 returned\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Session created: id returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+                  "    pm.collectionVariables.set(\"c.sessionId\", sessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: slow\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.slow\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});",
+                  "",
+                  "pm.test(\"Session finished without errors\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.eql(\"Finished\");",
+                  "    pm.expect(jsonData.errors).to.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"metadata\": {\r\n        \"firstName\": \"Luke\",\r\n        \"lastName\": \"Nilsson\",\r\n        \"personalNumber\": \"196507135496\",\r\n        \"dateOfBirth\": \"1965-07-13\",\r\n        \"countryCode\": \"SE\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/person",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "person"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "person - pep match with related person",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Session created: status code 201 returned\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Session created: id returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+                  "    pm.collectionVariables.set(\"c.sessionId\", sessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: slow\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.slow\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});",
+                  "",
+                  "pm.test(\"Session finished without errors\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.eql(\"Finished\");",
+                  "    pm.expect(jsonData.errors).to.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"metadata\": {\r\n        \"firstName\": \"Sofia\",\r\n        \"lastName\": \"Rosander\",\r\n        \"personalNumber\": \"197609138164\",\r\n        \"dateOfBirth\": \"1976-09-13\",\r\n        \"countryCode\": \"SE\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/person",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "person"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "person - screen with optional session parameters",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Session created: status code 201 returned\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Session created: id returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+                  "    pm.collectionVariables.set(\"c.sessionId\", sessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: slow\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.slow\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});",
+                  "",
+                  "pm.test(\"Session finished without errors\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.eql(\"Finished\");",
+                  "    pm.expect(jsonData.errors).to.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\",\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"metadata\": {\r\n        \"firstName\": \"Daniel\",\r\n        \"lastName\": \"Eriksson\",\r\n        \"personalNumber\": \"194202281111\",\r\n        \"dateOfBirth\": \"1942-02-28\",\r\n        \"countryCode\": \"SE\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/person",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "person"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "person - get session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Get session: status code 200 returned for valid session\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Get session: the requested session returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    \r",
+                  "    const requestedSessionId = pm.collectionVariables.get(\"c.sessionId\");\r",
+                  "\r",
+                  "    pm.expect(sessionId).to.be.eql(requestedSessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: fast\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/person/:sessionId",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "person",
+                ":sessionId"
+              ],
+              "variable": [
+                {
+                  "key": "sessionId",
+                  "value": "{{c.sessionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "Modern person PEP/sanctions screening"
+    },
+    {
+      "name": "person-legacy",
+      "item": [
+        {
+          "name": "person-legacy - pep match",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Session created: status code 200 returned\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Session created: id returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+                  "    pm.collectionVariables.set(\"c.sessionId\", sessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: slow\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.slow\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Query\": {\r\n        \"FirstName\": \"Daniel\",\r\n        \"LastName\": \"Eriksson\",\r\n        \"PersonalNumber\": \"194202281111\",\r\n        \"DateOfBirth\": \"1942-02-28\",\r\n        \"CountryCode\": \"SE\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/person-legacy",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "person-legacy"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "person-legacy - pep and sanction matches",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Session created: status code 200 returned\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Session created: id returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+                  "    pm.collectionVariables.set(\"c.sessionId\", sessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: slow\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.slow\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Query\": {\r\n        \"FirstName\": \"Luke\",\r\n        \"LastName\": \"Nilsson\",\r\n        \"PersonalNumber\": \"196507135496\",\r\n        \"DateOfBirth\": \"1965-07-13\",\r\n        \"CountryCode\": \"SE\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/person-legacy",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "person-legacy"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "person-legacy - pep match with related person",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Session created: status code 200 returned\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Session created: id returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+                  "    pm.collectionVariables.set(\"c.sessionId\", sessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: slow\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.slow\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"Query\": {\r\n        \"FirstName\": \"Sofia\",\r\n        \"LastName\": \"Rosander\",\r\n        \"PersonalNumber\": \"197609138164\",\r\n        \"DateOfBirth\": \"1976-09-13\",\r\n        \"CountryCode\": \"SE\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/person-legacy",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "person-legacy"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "person-legacy - get session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Get session: status code 200 returned for valid session\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Get session: the requested session returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    \r",
+                  "    const requestedSessionId = pm.collectionVariables.get(\"c.sessionId\");\r",
+                  "\r",
+                  "    pm.expect(sessionId).to.be.eql(requestedSessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: fast\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/person-legacy/:sessionId",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "person-legacy",
+                ":sessionId"
+              ],
+              "variable": [
+                {
+                  "key": "sessionId",
+                  "value": "{{c.sessionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "Legacy-compatible person screening"
+    },
+    {
+      "name": "company",
+      "item": [
+        {
+          "name": "company - screen by company name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Session created: status code 201 returned\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Session created: id returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+                  "    pm.collectionVariables.set(\"c.sessionId\", sessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: slow\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.slow\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});",
+                  "",
+                  "pm.test(\"Session finished without errors\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.eql(\"Finished\");",
+                  "    pm.expect(jsonData.errors).to.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"metadata\": {\r\n        \"companyName\": \"Malmö Avdramatisering AB\",\r\n        \"countryCode\": \"SE\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/company",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "company"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "company - screen by organisation number",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Session created: status code 201 returned\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Session created: id returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+                  "    pm.collectionVariables.set(\"c.sessionId\", sessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: slow\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.slow\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});",
+                  "",
+                  "pm.test(\"Session finished without errors\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.eql(\"Finished\");",
+                  "    pm.expect(jsonData.errors).to.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"metadata\": {\r\n        \"organizationNumber\": \"559177-1919\",\r\n        \"countryCode\": \"SE\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/company",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "company"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "company - beneficial owners available",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Session created: status code 201 returned\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Session created: id returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+                  "    pm.collectionVariables.set(\"c.sessionId\", sessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: slow\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.slow\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});",
+                  "",
+                  "pm.test(\"Session finished without errors\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.eql(\"Finished\");",
+                  "    pm.expect(jsonData.errors).to.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"metadata\": {\r\n        \"companyName\": \"Harald Hårfagres fond\",\r\n        \"organizationNumber\": \"1122334456\",\r\n        \"countryCode\": \"SE\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/company",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "company"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "company - no beneficial owners",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Session created: status code 201 returned\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Session created: id returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+                  "    pm.collectionVariables.set(\"c.sessionId\", sessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: slow\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.slow\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});",
+                  "",
+                  "pm.test(\"Session finished without errors\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.eql(\"Finished\");",
+                  "    pm.expect(jsonData.errors).to.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"metadata\": {\r\n        \"companyName\": \"Bronssnittet AB\",\r\n        \"organizationNumber\": \"1122334459\",\r\n        \"countryCode\": \"SE\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/company",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "company"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "company - registry and beneficial ownership information",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Session created: status code 201 returned\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Session created: id returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+                  "    pm.collectionVariables.set(\"c.sessionId\", sessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: slow\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.slow\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});",
+                  "",
+                  "pm.test(\"Session finished without errors\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.eql(\"Finished\");",
+                  "    pm.expect(jsonData.errors).to.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"metadata\": {\r\n        \"companyName\": \"Malmö Avdramatisering AB\",\r\n        \"organizationNumber\": \"5591771919\",\r\n        \"countryCode\": \"SE\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/company",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "company"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "company - company with two representatives",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Session created: status code 201 returned\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Session created: id returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+                  "    pm.collectionVariables.set(\"c.sessionId\", sessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: slow\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.slow\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});",
+                  "",
+                  "pm.test(\"Session finished without errors\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.eql(\"Finished\");",
+                  "    pm.expect(jsonData.errors).to.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"metadata\": {\r\n        \"companyName\": \"Rista Nordic HB\",\r\n        \"organizationNumber\": \"9680101010\",\r\n        \"countryCode\": \"SE\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/company",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "company"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "company - get session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Get session: status code 200 returned for valid session\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Get session: the requested session returned\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    const sessionId = jsonData.id;\r",
+                  "    \r",
+                  "    const requestedSessionId = pm.collectionVariables.get(\"c.sessionId\");\r",
+                  "\r",
+                  "    pm.expect(sessionId).to.be.eql(requestedSessionId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: fast\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/company/:sessionId",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "company",
+                ":sessionId"
+              ],
+              "variable": [
+                {
+                  "key": "sessionId",
+                  "value": "{{c.sessionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "Company screening (KYB)"
+    },
+    {
+      "name": "errors",
+      "item": [
+        {
+          "name": "person - 400 - validation error",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validation error: status code 400 returned\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Validation error: errors returned\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    var errors = jsonData.errors;\r",
+                  "    pm.expect(errors).to.be.not.empty;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Validation error: BAD_REQUEST error code returned\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    var errors = jsonData.errors;\r",
+                  "    var e = errors.last();\r",
+                  "    pm.expect(e.code).to.be.eq('BAD_REQUEST');\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: fast\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"metadata\": {}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/person",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "person"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "company - 400 - validation error",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validation error: status code 400 returned\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Validation error: errors returned\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    var errors = jsonData.errors;\r",
+                  "    pm.expect(errors).to.be.not.empty;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Validation error: BAD_REQUEST error code returned\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    var errors = jsonData.errors;\r",
+                  "    var e = errors.last();\r",
+                  "    pm.expect(e.code).to.be.eq('BAD_REQUEST');\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time expected: fast\", function () {\r",
+                  "    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+                  "    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"JSON response returned\", () => {\r",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"metadata\": {}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/company",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "company"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "person - 404 - session not found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Get session: status code 404 returned when session is not found\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/person/:sessionId",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "person",
+                ":sessionId"
+              ],
+              "variable": [
+                {
+                  "key": "sessionId",
+                  "value": "00000000-0000-0000-0000-000000000001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "person-legacy - 404 - session not found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Get session: status code 404 returned when session is not found\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/person-legacy/:sessionId",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "person-legacy",
+                ":sessionId"
+              ],
+              "variable": [
+                {
+                  "key": "sessionId",
+                  "value": "00000000-0000-0000-0000-000000000001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "company - 404 - session not found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Get session: status code 404 returned when session is not found\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{c.host}}/api/v5/sessions/watchlist-nordic/company/:sessionId",
+              "host": [
+                "{{c.host}}"
+              ],
+              "path": [
+                "api",
+                "v5",
+                "sessions",
+                "watchlist-nordic",
+                "company",
+                ":sessionId"
+              ],
+              "variable": [
+                {
+                  "key": "sessionId",
+                  "value": "00000000-0000-0000-0000-000000000001"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "Validation and unknown session examples"
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "value",
+        "value": "{{auth}}",
+        "type": "string"
+      },
+      {
+        "key": "key",
+        "value": "Authorization",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "c.host",
+      "value": "https://test-gateway.zignsec.com"
+    },
+    {
+      "key": "c.gdprUserId",
+      "value": "my-gdpr-user-id"
+    },
+    {
+      "key": "c.customerId",
+      "value": "my-internal-user-id"
+    },
+    {
+      "key": "c.sessionId",
+      "value": ""
+    },
+    {
+      "key": "c.responseTimes.fast",
+      "value": "5000"
+    },
+    {
+      "key": "c.responseTimes.slow",
+      "value": "35000"
+    },
+    {
+      "key": "auth",
+      "value": ""
+    }
+  ]
+}

@@ -1,0 +1,1357 @@
+{
+	"info": {
+		"_postman_id": "f37ca826-09ac-4aa6-81ac-c271ae1ebdcb",
+		"name": "ZignSec - BankId Norway v5.1 Examples",
+		"description": "ZignSec offers a suite of API endpoints for secure identity verification using BankID in Norway. These services enable businesses to authenticate users and ensure compliance with regulatory requirements in various workflows.\n\n## Authorization:\n\nZignSec uses API keys for secure authorization. These keys are supplied by ZignSec and are required for every request. Each API request must include the `Authorization` header with the valid API key provided by ZignSec.\n\n## Test data:\n\nPage to generate test users: [Link](https://ra-preprod.bankidnorge.no/#/search/endUser)\n\nGuide to Page: [Link](https://bidbax.atlassian.net/wiki/spaces/DEVPUB/pages/29232606/RA+Light+User+Guide)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "5315171"
+		},
+	"item": [
+		{
+			"name": "different session types",
+			"item": [
+				{
+					"name": "auth - minimal requirements to the user data (default scopes: \"openid profile\")",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Session created: status code 201 returned\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"    \r",
+									"pm.test(\"Session created: id returned\", function() {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const sessionId = jsonData.id;\r",
+									"    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+									"    pm.collectionVariables.set(\"c.sessionId\", sessionId);  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: redirectUrl returned\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const redirectUrl = jsonData.redirectUrl;\r",
+									"    pm.expect(redirectUrl).to.be.a('string').and.not.be.empty;\r",
+									"\r",
+									"    pm.collectionVariables.set(\"c.redirectUrl\", redirectUrl);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: state GeneratedLink expected\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const status = jsonData.status;\r",
+									"    pm.expect(status).to.exist.to.be.eq('GeneratedLink');  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time expected: fast\", function () {\r",
+									"    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+									"    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"JSON response returned\", () => {\r",
+									"  pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"metadata\": {\r\n        \"loginHint\": \"BID\",\r\n        \"display\": \"Page\",\r\n        \"language\": \"en\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\",\r\n    \"redirect_success\": \"{{c.redirectSuccess}}\",\r\n    \"redirect_failure\": \"{{c.redirectFailure}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{c.host}}/api/v5/sessions/bankidno/auth",
+							"host": [
+								"{{c.host}}"
+							],
+							"path": [
+								"api",
+								"v5",
+								"sessions",
+								"bankidno",
+								"auth"
+							]
+						},
+						"description": "Scopes requested are fully controlled by merchant settings on our side, so we can setup a default behavior for your requests to this endpointEndFragment"
+					},
+					"response": []
+				},
+				{
+					"name": "auth - onboard new user (asking consent to share NNIN)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Session created: status code 201 returned\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"    \r",
+									"pm.test(\"Session created: id returned\", function() {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const sessionId = jsonData.id;\r",
+									"    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+									"    pm.collectionVariables.set(\"c.sessionId\", sessionId);  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: redirectUrl returned\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const redirectUrl = jsonData.redirectUrl;\r",
+									"    pm.expect(redirectUrl).to.be.a('string').and.not.be.empty;\r",
+									"\r",
+									"    pm.collectionVariables.set(\"c.redirectUrl\", redirectUrl);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: state GeneratedLink expected\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const status = jsonData.status;\r",
+									"    pm.expect(status).to.exist.to.be.eq('GeneratedLink');  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time expected: fast\", function () {\r",
+									"    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+									"    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"JSON response returned\", () => {\r",
+									"  pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"metadata\": {\r\n        \"loginHint\": \"BID\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\",\r\n    \"redirect_success\": \"{{c.redirectSuccess}}\",\r\n    \"redirect_failure\": \"{{c.redirectFailure}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{c.host}}/api/v5/sessions/bankidno/auth/register",
+							"host": [
+								"{{c.host}}"
+							],
+							"path": [
+								"api",
+								"v5",
+								"sessions",
+								"bankidno",
+								"auth",
+								"register"
+							]
+						},
+						"description": "This API endpoint is used to request the end user's **National Identification Number (NNIN)**. It prompts the end user to provide consent for sharing their data."
+					},
+					"response": []
+				},
+				{
+					"name": "auth - member (NNIN already possessed)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Session created: status code 201 returned\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"    \r",
+									"pm.test(\"Session created: id returned\", function() {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const sessionId = jsonData.id;\r",
+									"    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+									"    pm.collectionVariables.set(\"c.sessionId\", sessionId);  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: redirectUrl returned\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const redirectUrl = jsonData.redirectUrl;\r",
+									"    pm.expect(redirectUrl).to.be.a('string').and.not.be.empty;\r",
+									"\r",
+									"    pm.collectionVariables.set(\"c.redirectUrl\", redirectUrl);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: state GeneratedLink expected\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const status = jsonData.status;\r",
+									"    pm.expect(status).to.exist.to.be.eq('GeneratedLink');  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time expected: fast\", function () {\r",
+									"    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+									"    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"JSON response returned\", () => {\r",
+									"  pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"metadata\": {\r\n        \"loginHint\": \"BID\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\",\r\n    \"redirect_success\": \"{{c.redirectSuccess}}\",\r\n    \"redirect_failure\": \"{{c.redirectFailure}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{c.host}}/api/v5/sessions/bankidno/auth/member",
+							"host": [
+								"{{c.host}}"
+							],
+							"path": [
+								"api",
+								"v5",
+								"sessions",
+								"bankidno",
+								"auth",
+								"member"
+							]
+						},
+						"description": "This API endpoint enriches the ID Token with the end user's National Identification Number (NNIN). It does not involve end user consent and **cannot be used to onboard new customers** if you do not already possess their National Identification Number."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "scenarios",
+			"item": [
+				{
+					"name": "auth  - BIS - biometric",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Session created: status code 201 returned\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"    \r",
+									"pm.test(\"Session created: id returned\", function() {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const sessionId = jsonData.id;\r",
+									"    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+									"    pm.collectionVariables.set(\"c.sessionId\", sessionId);  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: redirectUrl returned\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const redirectUrl = jsonData.redirectUrl;\r",
+									"    pm.expect(redirectUrl).to.be.a('string').and.not.be.empty;\r",
+									"\r",
+									"    pm.collectionVariables.set(\"c.redirectUrl\", redirectUrl);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: state GeneratedLink expected\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const status = jsonData.status;\r",
+									"    pm.expect(status).to.exist.to.be.eq('GeneratedLink');  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time expected: fast\", function () {\r",
+									"    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+									"    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"JSON response returned\", () => {\r",
+									"  pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"metadata\": {\r\n        \"loginHint\": \"BIS\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\",\r\n    \"redirect_success\": \"{{c.redirectSuccess}}\",\r\n    \"redirect_failure\": \"{{c.redirectFailure}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{c.host}}/api/v5/sessions/bankidno/auth",
+							"host": [
+								"{{c.host}}"
+							],
+							"path": [
+								"api",
+								"v5",
+								"sessions",
+								"bankidno",
+								"auth"
+							]
+						},
+						"description": "."
+					},
+					"response": []
+				},
+				{
+					"name": "auth  - BID - by national identity number",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Session created: status code 201 returned\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"    \r",
+									"pm.test(\"Session created: id returned\", function() {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const sessionId = jsonData.id;\r",
+									"    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+									"    pm.collectionVariables.set(\"c.sessionId\", sessionId);  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: redirectUrl returned\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const redirectUrl = jsonData.redirectUrl;\r",
+									"    pm.expect(redirectUrl).to.be.a('string').and.not.be.empty;\r",
+									"\r",
+									"    pm.collectionVariables.set(\"c.redirectUrl\", redirectUrl);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: state GeneratedLink expected\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const status = jsonData.status;\r",
+									"    pm.expect(status).to.exist.to.be.eq('GeneratedLink');  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time expected: fast\", function () {\r",
+									"    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+									"    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"JSON response returned\", () => {\r",
+									"  pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"metadata\": {\r\n        \"loginHint\": \"BID\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\",\r\n    \"redirect_success\": \"{{c.redirectSuccess}}\",\r\n    \"redirect_failure\": \"{{c.redirectFailure}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{c.host}}/api/v5/sessions/bankidno/auth",
+							"host": [
+								"{{c.host}}"
+							],
+							"path": [
+								"api",
+								"v5",
+								"sessions",
+								"bankidno",
+								"auth"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "auth  - BID - pre-filled national identity number",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Session created: status code 201 returned\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"    \r",
+									"pm.test(\"Session created: id returned\", function() {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const sessionId = jsonData.id;\r",
+									"    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+									"    pm.collectionVariables.set(\"c.sessionId\", sessionId);  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: redirectUrl returned\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const redirectUrl = jsonData.redirectUrl;\r",
+									"    pm.expect(redirectUrl).to.be.a('string').and.not.be.empty;\r",
+									"\r",
+									"    pm.collectionVariables.set(\"c.redirectUrl\", redirectUrl);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: state GeneratedLink expected\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const status = jsonData.status;\r",
+									"    pm.expect(status).to.exist.to.be.eq('GeneratedLink');  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time expected: fast\", function () {\r",
+									"    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+									"    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"JSON response returned\", () => {\r",
+									"  pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"metadata\": {\r\n        \"loginHint\": \"BID\",\r\n        \"personalNumber\": \"{{c.personalNumber}}\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\",\r\n    \"redirect_success\": \"{{c.redirectSuccess}}\",\r\n    \"redirect_failure\": \"{{c.redirectFailure}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{c.host}}/api/v5/sessions/bankidno/auth",
+							"host": [
+								"{{c.host}}"
+							],
+							"path": [
+								"api",
+								"v5",
+								"sessions",
+								"bankidno",
+								"auth"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "varying ui",
+			"item": [
+				{
+					"name": "auth - BIS - en",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Session created: status code 201 returned\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"    \r",
+									"pm.test(\"Session created: id returned\", function() {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const sessionId = jsonData.id;\r",
+									"    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+									"    pm.collectionVariables.set(\"c.sessionId\", sessionId);  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: redirectUrl returned\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const redirectUrl = jsonData.redirectUrl;\r",
+									"    pm.expect(redirectUrl).to.be.a('string').and.not.be.empty;\r",
+									"\r",
+									"    pm.collectionVariables.set(\"c.redirectUrl\", redirectUrl);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: state GeneratedLink expected\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const status = jsonData.status;\r",
+									"    pm.expect(status).to.exist.to.be.eq('GeneratedLink');  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time expected: fast\", function () {\r",
+									"    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+									"    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"JSON response returned\", () => {\r",
+									"  pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"metadata\": {\r\n        \"loginHint\": \"BIS\",\r\n        \"language\": \"en\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\",\r\n    \"redirect_success\": \"{{c.redirectSuccess}}\",\r\n    \"redirect_failure\": \"{{c.redirectFailure}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{c.host}}/api/v5/sessions/bankidno/auth/register",
+							"host": [
+								"{{c.host}}"
+							],
+							"path": [
+								"api",
+								"v5",
+								"sessions",
+								"bankidno",
+								"auth",
+								"register"
+							]
+						},
+						"description": "."
+					},
+					"response": []
+				},
+				{
+					"name": "auth - BID - nb - Popup",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Session created: status code 201 returned\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"    \r",
+									"pm.test(\"Session created: id returned\", function() {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const sessionId = jsonData.id;\r",
+									"    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+									"    pm.collectionVariables.set(\"c.sessionId\", sessionId);  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: redirectUrl returned\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const redirectUrl = jsonData.redirectUrl;\r",
+									"    pm.expect(redirectUrl).to.be.a('string').and.not.be.empty;\r",
+									"\r",
+									"    pm.collectionVariables.set(\"c.redirectUrl\", redirectUrl);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: state GeneratedLink expected\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const status = jsonData.status;\r",
+									"    pm.expect(status).to.exist.to.be.eq('GeneratedLink');  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time expected: fast\", function () {\r",
+									"    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+									"    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"JSON response returned\", () => {\r",
+									"  pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"metadata\": {\r\n        \"login_hint\": \"BID\",\r\n        \"display\": \"Popup\",\r\n        \"language\": \"nb\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\",\r\n    \"redirect_success\": \"{{c.redirectSuccess}}\",\r\n    \"redirect_failure\": \"{{c.redirectFailure}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{c.host}}/api/v5/sessions/bankidno/auth/register",
+							"host": [
+								"{{c.host}}"
+							],
+							"path": [
+								"api",
+								"v5",
+								"sessions",
+								"bankidno",
+								"auth",
+								"register"
+							]
+						},
+						"description": "."
+					},
+					"response": []
+				},
+				{
+					"name": "auth - BID - en - Touch",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Session created: status code 201 returned\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"    \r",
+									"pm.test(\"Session created: id returned\", function() {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const sessionId = jsonData.id;\r",
+									"    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+									"    pm.collectionVariables.set(\"c.sessionId\", sessionId);  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: redirectUrl returned\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const redirectUrl = jsonData.redirectUrl;\r",
+									"    pm.expect(redirectUrl).to.be.a('string').and.not.be.empty;\r",
+									"\r",
+									"    pm.collectionVariables.set(\"c.redirectUrl\", redirectUrl);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: state GeneratedLink expected\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const status = jsonData.status;\r",
+									"    pm.expect(status).to.exist.to.be.eq('GeneratedLink');  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time expected: fast\", function () {\r",
+									"    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+									"    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"JSON response returned\", () => {\r",
+									"  pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"metadata\": {\r\n        \"display\": \"Touch\",\r\n        \"language\": \"en\",\r\n        \"loginHint\": \"BID\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\",\r\n    \"redirect_success\": \"{{c.redirectSuccess}}\",\r\n    \"redirect_failure\": \"{{c.redirectFailure}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{c.host}}/api/v5/sessions/bankidno/auth/register",
+							"host": [
+								"{{c.host}}"
+							],
+							"path": [
+								"api",
+								"v5",
+								"sessions",
+								"bankidno",
+								"auth",
+								"register"
+							]
+						},
+						"description": "."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "optional scopes",
+			"item": [
+				{
+					"name": "auth - request email",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Session created: status code 201 returned\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"    \r",
+									"pm.test(\"Session created: id returned\", function() {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const sessionId = jsonData.id;\r",
+									"    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+									"    pm.collectionVariables.set(\"c.sessionId\", sessionId);  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: redirectUrl returned\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const redirectUrl = jsonData.redirectUrl;\r",
+									"    pm.expect(redirectUrl).to.be.a('string').and.not.be.empty;\r",
+									"\r",
+									"    pm.collectionVariables.set(\"c.redirectUrl\", redirectUrl);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: state GeneratedLink expected\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const status = jsonData.status;\r",
+									"    pm.expect(status).to.exist.to.be.eq('GeneratedLink');  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time expected: fast\", function () {\r",
+									"    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+									"    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"JSON response returned\", () => {\r",
+									"  pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"metadata\": {\r\n        \"loginHint\": \"BID\",\r\n        \"optionalScopes\": \"email\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\",\r\n    \"redirect_success\": \"{{c.redirectSuccess}}\",\r\n    \"redirect_failure\": \"{{c.redirectFailure}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{c.host}}/api/v5/sessions/bankidno/auth",
+							"host": [
+								"{{c.host}}"
+							],
+							"path": [
+								"api",
+								"v5",
+								"sessions",
+								"bankidno",
+								"auth"
+							]
+						},
+						"description": "."
+					},
+					"response": []
+				},
+				{
+					"name": "auth - request phone",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Session created: status code 201 returned\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"    \r",
+									"pm.test(\"Session created: id returned\", function() {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const sessionId = jsonData.id;\r",
+									"    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+									"    pm.collectionVariables.set(\"c.sessionId\", sessionId);  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: redirectUrl returned\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const redirectUrl = jsonData.redirectUrl;\r",
+									"    pm.expect(redirectUrl).to.be.a('string').and.not.be.empty;\r",
+									"\r",
+									"    pm.collectionVariables.set(\"c.redirectUrl\", redirectUrl);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: state GeneratedLink expected\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const status = jsonData.status;\r",
+									"    pm.expect(status).to.exist.to.be.eq('GeneratedLink');  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time expected: fast\", function () {\r",
+									"    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+									"    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"JSON response returned\", () => {\r",
+									"  pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"metadata\": {\r\n        \"loginHint\": \"BID\",\r\n        \"optionalScopes\": \"phone\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\",\r\n    \"redirect_success\": \"{{c.redirectSuccess}}\",\r\n    \"redirect_failure\": \"{{c.redirectFailure}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{c.host}}/api/v5/sessions/bankidno/auth",
+							"host": [
+								"{{c.host}}"
+							],
+							"path": [
+								"api",
+								"v5",
+								"sessions",
+								"bankidno",
+								"auth"
+							]
+						},
+						"description": "."
+					},
+					"response": []
+				},
+				{
+					"name": "auth - request address",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Session created: status code 201 returned\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"    \r",
+									"pm.test(\"Session created: id returned\", function() {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const sessionId = jsonData.id;\r",
+									"    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+									"    pm.collectionVariables.set(\"c.sessionId\", sessionId);  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: redirectUrl returned\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const redirectUrl = jsonData.redirectUrl;\r",
+									"    pm.expect(redirectUrl).to.be.a('string').and.not.be.empty;\r",
+									"\r",
+									"    pm.collectionVariables.set(\"c.redirectUrl\", redirectUrl);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: state GeneratedLink expected\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const status = jsonData.status;\r",
+									"    pm.expect(status).to.exist.to.be.eq('GeneratedLink');  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time expected: fast\", function () {\r",
+									"    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+									"    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"JSON response returned\", () => {\r",
+									"  pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"metadata\": {\r\n        \"loginHint\": \"BID\",\r\n        \"optionalScopes\": \"address\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\",\r\n    \"redirect_success\": \"{{c.redirectSuccess}}\",\r\n    \"redirect_failure\": \"{{c.redirectFailure}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{c.host}}/api/v5/sessions/bankidno/auth",
+							"host": [
+								"{{c.host}}"
+							],
+							"path": [
+								"api",
+								"v5",
+								"sessions",
+								"bankidno",
+								"auth"
+							]
+						},
+						"description": "."
+					},
+					"response": []
+				},
+				{
+					"name": "auth - request email phone address",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Session created: status code 201 returned\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"    \r",
+									"pm.test(\"Session created: id returned\", function() {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const sessionId = jsonData.id;\r",
+									"    pm.expect(sessionId).to.be.a('string').and.not.be.empty;\r",
+									"    pm.collectionVariables.set(\"c.sessionId\", sessionId);  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: redirectUrl returned\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const redirectUrl = jsonData.redirectUrl;\r",
+									"    pm.expect(redirectUrl).to.be.a('string').and.not.be.empty;\r",
+									"\r",
+									"    pm.collectionVariables.set(\"c.redirectUrl\", redirectUrl);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Session created: state GeneratedLink expected\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    const status = jsonData.status;\r",
+									"    pm.expect(status).to.exist.to.be.eq('GeneratedLink');  \r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time expected: fast\", function () {\r",
+									"    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+									"    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"JSON response returned\", () => {\r",
+									"  pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"metadata\": {\r\n        \"loginHint\": \"BID\",\r\n        \"optionalScopes\": \"email phone address\"\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\",\r\n    \"redirect_success\": \"{{c.redirectSuccess}}\",\r\n    \"redirect_failure\": \"{{c.redirectFailure}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{c.host}}/api/v5/sessions/bankidno/auth",
+							"host": [
+								"{{c.host}}"
+							],
+							"path": [
+								"api",
+								"v5",
+								"sessions",
+								"bankidno",
+								"auth"
+							]
+						},
+						"description": "."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "errors",
+			"item": [
+				{
+					"name": "400 - validation error",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Validation error: status code 400 returned\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Validation error: errors returned\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    var errors = jsonData.errors;\r",
+									"    pm.expect(errors).to.be.not.empty;\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time expected: fast\", function () {\r",
+									"    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+									"    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"JSON response returned\", () => {\r",
+									"    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"metadata\": {\r\n    },\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\",\r\n    \"redirect_success\": null,\r\n    \"redirect_failure\": \"{{c.redirectFailure}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{c.host}}/api/v5/sessions/bankidno/auth",
+							"host": [
+								"{{c.host}}"
+							],
+							"path": [
+								"api",
+								"v5",
+								"sessions",
+								"bankidno",
+								"auth"
+							]
+						},
+						"description": "This endpoint initiates an identity verification request using BankID for a user in Norway. It has a malformed payload which will generate a 400 Bad Request error."
+					},
+					"response": []
+				},
+				{
+					"name": "404 - session not found",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Get session: status code 404 returned when session is not found\", function () {\r",
+									"    pm.response.to.have.status(404);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"JSON response returned\", () => {\r",
+									"    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json');\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time expected: fast\", function () {\r",
+									"    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+									"    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{c.host}}/api/v5/sessions/bankidno/auth",
+							"host": [
+								"{{c.host}}"
+							],
+							"path": [
+								"api",
+								"v5",
+								"sessions",
+								"bankidno",
+								"auth"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "auth - get session",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Get session: status code 200 returned for valid session\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get session: the requested session returned\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    const sessionId = jsonData.id;\r",
+							"    \r",
+							"    const requestedSessionId = pm.collectionVariables.get(\"c.sessionId\");\r",
+							"\r",
+							"    pm.expect(sessionId).to.be.eql(requestedSessionId);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"JSON response returned\", () => {\r",
+							"    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response time expected: fast\", function () {\r",
+							"    const expectedResponseTimeVal = pm.collectionVariables.get(\"c.responseTimes.fast\");\r",
+							"    const expectedResponseTime = Number(expectedResponseTimeVal);\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(expectedResponseTime);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					},
+					{
+						"key": "x-csrf-token",
+						"value": "JAZ9GyoNEhdABA0DX3heIDc8EjAdZTopaD1lsKhqrgy4k1mVgvMHGUwa"
+					}
+				],
+				"url": {
+					"raw": "{{c.host}}/api/v5/sessions/bankidno/auth/:sessionId",
+					"host": [
+						"{{c.host}}"
+					],
+					"path": [
+						"api",
+						"v5",
+						"sessions",
+						"bankidno",
+						"auth",
+						":sessionId"
+					],
+					"variable": [
+						{
+							"key": "sessionId",
+							"value": "{{c.sessionId}}"
+						}
+					]
+				},
+				"description": "This endpoint retrieves details (such as status, personal information, or results) of a specific **BankID** identity verification session from the Zignsec API using the session identifier."
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "apikey",
+		"apikey": [
+			{
+				"key": "key",
+				"value": "Authorization",
+				"type": "string"
+			},
+			{
+				"key": "value",
+				"value": "{{c.apiKey}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "c.apiKey",
+			"value": "{{zignsec.auth}}"
+		},
+		{
+			"key": "c.host",
+			"value": "https://test-gateway.zignsec.com"
+		},
+		{
+			"key": "c.redirectSuccess",
+			"value": "https://www.google.com/?q=success"
+		},
+		{
+			"key": "c.redirectFailure",
+			"value": "https://bing.com?q=failure"
+		},
+		{
+			"key": "c.gdprUserId",
+			"value": "my-gdpr-user-id"
+		},
+		{
+			"key": "c.customerId",
+			"value": "my-internal-user-id"
+		},
+		{
+			"key": "c.personalNumber",
+			"value": "{{vault:personalNumber}}"
+		},
+		{
+			"key": "c.webhook",
+			"value": "{{vault:webhook}}"
+		},
+		{
+			"key": "c.sessionId",
+			"value": ""
+		},
+		{
+			"key": "c.redirectUrl",
+			"value": ""
+		},
+		{
+			"key": "c.responseTimes.fast",
+			"value": "1000"
+		},
+		{
+			"key": "c.responseTimes.slow",
+			"value": "5000"
+		}
+	]
+}

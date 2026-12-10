@@ -1,0 +1,562 @@
+{
+	"info": {
+		"_postman_id": "56b75b44-26c7-4d6e-bf22-d547052b7017",
+		"name": "ZignSec - Signing - examples",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "5315171"
+	},
+	"item": [
+		{
+			"name": "Authenticated calls - subscription key",
+			"item": [
+				{
+					"name": "Error handling",
+					"item": [
+						{
+							"name": "Get session - Not Found",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 404\", function () {\r",
+											"    pm.response.to.have.status(404);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"First error code is NOT_FOUND\", function () {\r",
+											"    const jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData.errors[0].code).to.eql(\"NOT_FOUND\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{c.baseUrl}}/:sessionId",
+									"host": [
+										"{{c.baseUrl}}"
+									],
+									"path": [
+										":sessionId"
+									],
+									"variable": [
+										{
+											"key": "sessionId",
+											"value": "{{c.notFoundSessionId}}"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "1) Signing - Create session",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"    const  jsonData = pm.response.json();\r",
+									"    const sessionId = jsonData.id;\r",
+									"    pm.collectionVariables.set('c.sessionId', sessionId);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';\r",
+									"let randomText = '';\r",
+									"for (let i = 0; i < 101; i++) {\r",
+									"    randomText += characters.charAt(Math.floor(Math.random() * characters.length));\r",
+									"}\r",
+									"\r",
+									"// Store in environment variable\r",
+									"pm.collectionVariables.set(\"gdprUserId\", randomText);\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"gdpr_user_id\": \"{{c.gdprUserId}}\",\r\n    \"relay_state\": \"{{c.customerId}}\",\r\n    \"webhook\": \"{{c.webhook}}\",\r\n    \"redirect_success\": \"{{c.redirectSuccess}}\",\r\n    \"redirect_failure\": \"{{c.redirectFailure}}\",\r\n    \"metadata\": {}\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{c.baseUrl}}/",
+							"host": [
+								"{{c.baseUrl}}"
+							],
+							"path": [
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "2) Signing - Upload file",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"\r",
+									"    const res = pm.response.json();\r",
+									"    if (res.result && res.result.inputFiles && res.result.inputFiles.length > 0) {\r",
+									"        pm.collectionVariables.set(\"c.fileId\", res.result.inputFiles[0].id);\r",
+									"        pm.collectionVariables.set(\"c.fileId2\", res.result.inputFiles[1].id);\r",
+									"    }\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/C:/Users/tulas/Downloads/sample-2pages.pdf"
+								},
+								{
+									"key": "name",
+									"value": "my-file-name.pdf",
+									"description": "(optional) Allows to overwrite the file name. By default, the file name is taken from the original file",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "description",
+									"value": "",
+									"description": "(optional) Description of the file. Displayed to end user. If not specified, file name will be used",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "reference",
+									"value": "my-reference-{{$guid}}",
+									"description": "(optional) User-defined ID of the file. Typically refers to internal ID of the file in user's system",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "mimeType",
+									"value": "",
+									"description": "(optional) MIME type of the file. If not specified, the MIME type will be determined automatically base on the file extension",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{c.baseUrl}}/:sessionId/files",
+							"host": [
+								"{{c.baseUrl}}"
+							],
+							"path": [
+								":sessionId",
+								"files"
+							],
+							"variable": [
+								{
+									"key": "sessionId",
+									"value": "{{c.sessionId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "3) Signing - Start signing",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"method\": \"BankIdNoPAdES\",\r\n    \r\n  \"visualSeals\": [\r\n    {\r\n      \"inputFileId\": \"{{c.fileId}}\",\r\n      \"coordinates\": {\r\n        \"page\": 1,\r\n        \"x\": 400,\r\n        \"y\": 700\r\n      }\r\n    },\r\n    {\r\n      \"inputFileId\": \"{{c.fileId2}}\",\r\n      \"coordinates\": {\r\n        \"page\": 2,\r\n        \"x\": 400,\r\n        \"y\": 700\r\n      }\r\n    }\r\n  ]  ,\r\n\r\n    \"bankIdNoPades\": {\r\n        \"documentDisplayMode\": \"interior\",\r\n        // \"documentDisplayMode\": \"window\",\r\n        // \"documentDisplayMode\": \"overlay\",\r\n        \"showUnderstanding\": true,\r\n        \"merchantVisualSeals\": [\r\n            {\r\n                \"inputFileId\": \"{{c.fileId}}\",\r\n                \"coordinates\": {\r\n                    \"page\":1,\r\n                    \"x\": 0,\r\n                    \"y\": 0\r\n                }\r\n            },\r\n            {\r\n                \"inputFileId\": \"{{c.fileId2}}\",\r\n                \"coordinates\": {\r\n                    \"page\":1,\r\n                    \"x\": 0,\r\n                    \"y\": 0\r\n                }\r\n            }\r\n        ]\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{c.baseUrl}}/:sessionId/sign",
+							"host": [
+								"{{c.baseUrl}}"
+							],
+							"path": [
+								":sessionId",
+								"sign"
+							],
+							"variable": [
+								{
+									"key": "sessionId",
+									"value": "{{c.sessionId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "4) Signing - Get session",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"    const  jsonData = pm.response.json();\r",
+									"    const sessionId = jsonData.id;\r",
+									"    const SignedImageUrl = jsonData.result.signedFiles[0].url;\r",
+									"     const SignedImageUrl2 = jsonData.result.signedFiles[1].url;\r",
+									"    pm.collectionVariables.set('c.sessionId', sessionId);\r",
+									"    pm.collectionVariables.set('c.SignedImageUrl', SignedImageUrl);\r",
+									"     pm.collectionVariables.set('c.SignedImageUrl2', SignedImageUrl2);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{c.baseUrl}}/:sessionId",
+							"host": [
+								"{{c.baseUrl}}"
+							],
+							"path": [
+								":sessionId"
+							],
+							"variable": [
+								{
+									"key": "sessionId",
+									"value": "{{c.sessionId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Signed Images",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{c.productKey}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{c.SignedImageUrl}}",
+							"host": [
+								"{{c.SignedImageUrl}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Signed 2nd Image",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{c.productKey}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{c.SignedImageUrl2}}",
+							"host": [
+								"{{c.SignedImageUrl2}}"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Requests in this folder automatically send collection JWT token (`access_token` variable) as a Bearear token in the `Authorization` header",
+			"auth": {
+				"type": "apikey",
+				"apikey": [
+					{
+						"key": "value",
+						"value": "{{c.productKey}}",
+						"type": "string"
+					},
+					{
+						"key": "key",
+						"value": "Zs-Product-Key",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							"pm.request.headers.add({ key: 'Zs-Product-Key', value: '{{c.productKey}}'})"
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "c.productKey",
+			"value": "{{vault:product_key}}"
+		},
+		{
+			"key": "c.host",
+			"value": "https://test-gateway.zignsec.com"
+		},
+		{
+			"key": "c.baseUrl",
+			"value": "{{c.host}}/api/v5/sessions/signing"
+		},
+		{
+			"key": "c.sessionId",
+			"value": ""
+		},
+		{
+			"key": "c.webhook",
+			"value": "{{vault:webhook}}"
+		},
+		{
+			"key": "c.gdprUserId",
+			"value": "my-gdpr-user-id"
+		},
+		{
+			"key": "c.customerId",
+			"value": "my-customer-id"
+		},
+		{
+			"key": "c.redirectSuccess",
+			"value": "https://google.com?q=success",
+			"type": "string"
+		},
+		{
+			"key": "c.redirectFailure",
+			"value": "https://bing.com?q=failure",
+			"type": "string"
+		},
+		{
+			"key": "c.fileId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "c.wellknownConfigurationEndpoint",
+			"value": "{{c.host}}/auth/realms/zignsec/.well-known/openid-configuration"
+		},
+		{
+			"key": "c.tokenEndpoint",
+			"value": "{{c.host}}/auth/realms/zignsec/protocol/openid-connect/token"
+		},
+		{
+			"key": "c.introspectionEndpoint",
+			"value": "{{c.host}}/auth/realms/zignsec/protocol/openid-connect/token/introspect"
+		},
+		{
+			"key": "c.clientId",
+			"value": "{{vault:client_id}}"
+		},
+		{
+			"key": "c.clientSecret",
+			"value": "{{vault:client_secret}}"
+		},
+		{
+			"key": "c.accessToken",
+			"value": ""
+		},
+		{
+			"key": "c.notFoundSessionId",
+			"value": "00000000-0000-0000-0000-000000000000"
+		},
+		{
+			"key": "c.forbiddenSessionId",
+			"value": "00000000-0000-0000-0000-000000000001"
+		},
+		{
+			"key": "c.SignedImageUrl",
+			"value": ""
+		},
+		{
+			"key": "c.fileId2",
+			"value": ""
+		},
+		{
+			"key": "c.SignedImageUrl2",
+			"value": ""
+		},
+		{
+			"key": "gdprUserId",
+			"value": ""
+		}
+	]
+}
